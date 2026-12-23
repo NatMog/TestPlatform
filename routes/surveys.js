@@ -59,7 +59,7 @@ router.post('/pps', async (req, res, next) => {
 
   if (!pool) return res.json({ ok: true, demo: true, count: evaluations.length });
 
-  const [teacherRows] = await pool.query('SELECT id, fio, groups FROM teachers');
+  const [teacherRows] = await pool.query('SELECT id, fio, `groups` FROM teachers');
   const byId = new Map(teacherRows.map((t) => [t.id, t]));
 
   const rows = [];
