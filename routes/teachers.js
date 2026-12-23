@@ -13,7 +13,7 @@ router.get('/', async (req, res, next) => {
     }
     if (!pool) return res.status(503).json({ error: 'БД не подключена' });
     const [rows] = await pool.query(
-      'SELECT id, fio FROM teachers WHERE JSON_CONTAINS(groups, ?)',
+      'SELECT id, fio FROM teachers WHERE JSON_CONTAINS(`groups`, ?)',
       [JSON.stringify([group])]
     );
     rows.sort((a, b) => a.fio.localeCompare(b.fio, 'ru'));
