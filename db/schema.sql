@@ -1,0 +1,58 @@
+-- ОбщийОпросСтудентов
+CREATE TABLE IF NOT EXISTS general_student_survey (
+  id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  group_name    VARCHAR(255) NOT NULL,
+  q1   SMALLINT,
+  q2   SMALLINT,
+  q3   SMALLINT,
+  q4   SMALLINT,
+  q5   SMALLINT,
+  q6   SMALLINT,
+  q7_1 SMALLINT,
+  q7_2 SMALLINT,
+  q7_3 SMALLINT,
+  q8_1 SMALLINT,
+  q8_2 SMALLINT,
+  q8_3 SMALLINT,
+  q8_4 SMALLINT,
+  q8_5 SMALLINT,
+  q8_6 SMALLINT,
+  q8_7 SMALLINT,
+  q9   SMALLINT,
+  q10  SMALLINT,
+  submitted_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ОценкаППС
+CREATE TABLE IF NOT EXISTS pps_evaluation (
+  id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  group_name    VARCHAR(255) NOT NULL,
+  teacher_id    INT NOT NULL,
+  teacher_fio   VARCHAR(255) NOT NULL,
+  c1  SMALLINT,
+  c2  SMALLINT,
+  c3  SMALLINT,
+  c4  SMALLINT,
+  c5  SMALLINT,
+  c6  SMALLINT,
+  c7  SMALLINT,
+  c8  SMALLINT,
+  c9  SMALLINT,
+  c10 SMALLINT,
+  c11 SMALLINT,
+  c12 SMALLINT,
+  submitted_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ОпросПреподавателей
+CREATE TABLE IF NOT EXISTS teacher_survey (
+  id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  q1 SMALLINT,
+  q2 SMALLINT,
+  q3 SMALLINT,
+  q4 SMALLINT,
+  q5_options JSON,
+  q6_text    TEXT,
+  submitted_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
