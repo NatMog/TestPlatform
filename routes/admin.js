@@ -269,7 +269,7 @@ router.get('/teachers', requireAdmin, async (_req, res, next) => {
   try {
     if (!pool) return res.status(503).json({ error: 'БД не подключена' });
     const [rows] = await pool.query(
-      'SELECT id, fio, subjects, groups FROM teachers ORDER BY id'
+      'SELECT id, fio, subjects, `groups` FROM teachers ORDER BY id'
     );
     res.json(rows);
   } catch (e) { next(e); }
@@ -283,7 +283,7 @@ router.post('/teachers', requireAdmin, async (req, res, next) => {
       return res.status(400).json({ error: 'ФИО обязательно' });
     }
     const [result] = await pool.query(
-      `INSERT INTO teachers (fio, subjects, groups) VALUES (?, ?, ?)`,
+      `INSERT INTO teachers (fio, subjects, \`groups\`) VALUES (?, ?, ?)`,
       [
         fio.trim(),
         JSON.stringify(Array.isArray(subjects) ? subjects : []),
@@ -291,7 +291,7 @@ router.post('/teachers', requireAdmin, async (req, res, next) => {
       ]
     );
     const [rows] = await pool.query(
-      'SELECT id, fio, subjects, groups FROM teachers WHERE id = ?',
+      'SELECT id, fio, subjects, `groups` FROM teachers WHERE id = ?',
       [result.insertId]
     );
     res.json(rows[0]);
@@ -307,7 +307,7 @@ router.put('/teachers/:id', requireAdmin, async (req, res, next) => {
     const vals = [];
     if (fio) { sets.push(`fio = ?`); vals.push(String(fio).trim()); }
     if (Array.isArray(subjects)) { sets.push(`subjects = ?`); vals.push(JSON.stringify(subjects)); }
-    if (Array.isArray(groups)) { sets.push(`groups = ?`); vals.push(JSON.stringify(groups)); }
+    if (Array.isArray(groups)) { sets.push(`\`groups\` = ?`); vals.push(JSON.stringify(groups)); }
     if (!sets.length) return res.status(400).json({ error: 'Нечего обновлять' });
     vals.push(id);
     const [result] = await pool.query(
@@ -316,7 +316,7 @@ router.put('/teachers/:id', requireAdmin, async (req, res, next) => {
     );
     if (!result.affectedRows) return res.status(404).json({ error: 'Не найден' });
     const [rows] = await pool.query(
-      'SELECT id, fio, subjects, groups FROM teachers WHERE id = ?',
+      'SELECT id, fio, subjects, `groups` FROM teachers WHERE id = ?',
       [id]
     );
     res.json(rows[0]);
